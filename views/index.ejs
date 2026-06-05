@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Krafla - Toko fashion kustom lokal premium. Temukan kemeja linen, kaos oversize bordir, jaket lukis kustom berkualitas tinggi dengan jahitan super rapi.">
+  <meta name="author" content="Krafla Custom Fashion">
+  <title>KRAFLA | Premium Custom & Local Clothing Brand</title>
+  
+  <!-- Custom CSS Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body id="home">
+
+  <!-- Header & Navigation -->
+  <%- include('partials/header') %>
+
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        
+        <div class="hero-content">
+          <span class="hero-tagline-badge">LOCAL PRIDE &bull; FASHION KUSTOM</span>
+          <h1 class="hero-title">
+            Gaya Istimewa,<br>Dibuat Khusus <span>Untukmu.</span>
+          </h1>
+          <p class="hero-desc">
+            Krafla menghadirkan koleksi pakaian berbahan organik premium dengan opsi penyesuaian ukuran dan detail bordir/lukis kustom. Rasakan kenyamanan maksimal dengan potongan yang pas di badan Anda.
+          </p>
+          <div class="hero-buttons">
+            <a href="#katalog" class="btn btn-primary">Lihat Koleksi</a>
+            <a href="https://api.whatsapp.com/send?phone=628123456789&text=Halo%20Krafla,%20saya%20tertarik%20untuk%20memesan%20pakaian%20kustom." 
+               class="btn btn-outline" 
+               target="_blank">
+               <i class="lucide-message-circle"></i> Konsultasi Kustom
+            </a>
+          </div>
+        </div>
+        
+        <div class="hero-image-wrapper">
+          <img src="/images/hero_model.png" alt="Model mengenakan baju kustom premium Krafla" class="hero-img">
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Keunggulan Section (Why Choose Us) -->
+    <section class="features section-padding" id="keunggulan">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">Kelebihan Kami</span>
+          <h2 class="section-title">Mengapa Memilih Krafla?</h2>
+        </div>
+        
+        <div class="features-grid">
+          
+          <!-- Benefit 1 -->
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="lucide-sparkles"></i>
+            </div>
+            <h3 class="feature-title">Bahan Organik Premium</h3>
+            <p class="feature-desc">Kami hanya menggunakan linen organik dan serat katun alami berkualitas tinggi yang sejuk, tahan lama, serta ramah lingkungan.</p>
+          </div>
+          
+          <!-- Benefit 2 -->
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="lucide-scissors"></i>
+            </div>
+            <h3 class="feature-title">Jahitan Kelas Butik</h3>
+            <p class="feature-desc">Setiap potong baju dijahit manual oleh penjahit lokal berpengalaman dengan kerapian tinggi demi presisi kustom terbaik.</p>
+          </div>
+          
+          <!-- Benefit 3 -->
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="lucide-wallet"></i>
+            </div>
+            <h3 class="feature-title">Opsi Pembayaran COD</h3>
+            <p class="feature-desc">Belanja dengan tenang. Kami mendukung pembayaran di tempat (Cash On Delivery) setelah paket aman sampai di rumah Anda.</p>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Katalog Produk Section (Dynamic) -->
+    <section class="catalog section-padding" id="katalog">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">Koleksi Terkini</span>
+          <h2 class="section-title">Katalog Produk Pilihan</h2>
+        </div>
+        
+        <div class="catalog-grid">
+          <% products.forEach(product => { %>
+            <div class="product-card">
+              <div class="product-img-container">
+                <span class="product-badge"><%= product.category %></span>
+                <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-img">
+              </div>
+              
+              <div class="product-info">
+                <span class="product-category"><%= product.category %></span>
+                <h3 class="product-name"><%= product.name %></h3>
+                <p class="product-desc"><%= product.description %></p>
+                
+                <div class="product-footer">
+                  <div class="product-price">
+                    Rp <%= parseInt(product.price).toLocaleString('id-ID') %>
+                  </div>
+                  <!-- WhatsApp Order trigger with data properties -->
+                  <button class="btn btn-whatsapp btn-whatsapp-order"
+                          data-product-name="<%= product.name %>"
+                          data-product-price="<%= product.price %>"
+                          data-product-category="<%= product.category %>">
+                    <i class="lucide-message-square"></i> Pesan via WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Testimonial Section (Dynamic) -->
+    <section class="testimonials section-padding" id="testimoni">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">Ulasan Pelanggan</span>
+          <h2 class="section-title">Apa Kata Mereka?</h2>
+        </div>
+        
+        <div class="testimonials-grid">
+          <% testimonials.forEach(test => { %>
+            <div class="testimonial-card">
+              <div>
+                <!-- Stars Dynamic Render -->
+                <div class="stars">
+                  <% for(let i = 0; i < test.rating; i++) { %>
+                    <i class="lucide-star"></i>
+                  <% } %>
+                </div>
+                <p class="review-text">"<%= test.review_text %>"</p>
+              </div>
+              
+              <div class="customer-info">
+                <img src="<%= test.profile_pic %>" alt="<%= test.customer_name %>" class="customer-avatar">
+                <div>
+                  <h4 class="customer-name"><%= test.customer_name %></h4>
+                  <span class="customer-status"><i class="lucide-check-circle"></i> Pembeli Terverifikasi</span>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <%- include('partials/footer') %>
+
+</body>
+</html>

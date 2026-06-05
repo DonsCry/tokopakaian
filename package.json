@@ -1,0 +1,26 @@
+{
+  "name": "contohweb-umkm-baju",
+  "version": "1.0.0",
+  "description": "Landing page website untuk UMKM baju lokal / toko fashion kustom",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": [
+    "clothing",
+    "umkm",
+    "landing-page",
+    "express",
+    "ejs",
+    "sqlite"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
